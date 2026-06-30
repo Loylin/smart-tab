@@ -1,0 +1,49 @@
+{
+  "name": "smart-tab",
+  "main": "dist-electron/index.mjs",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "build": "vue-tsc --noEmit && vite build",
+    "test": "vitest run",
+    "package": "electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "com.smarttab.app",
+    "productName": "SmartTab",
+    "files": [
+      "dist/**",
+      "dist-electron/**",
+      "node_modules/**",
+      "package.json"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "**/*.node",
+      "node_modules/@lancedb/lancedb/**/*"
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^26.0.1",
+    "@vitejs/plugin-vue": "^6.0.7",
+    "@vue/test-utils": "^2.4.11",
+    "concurrently": "^10.0.3",
+    "electron": "^42.5.1",
+    "electron-builder": "^26.15.3",
+    "typescript": "^6.0.3",
+    "vite": "^8.1.1",
+    "vite-plugin-electron": "^1.1.0",
+    "vite-plugin-electron-renderer": "^1.0.0",
+    "vitest": "^4.1.9",
+    "vue-tsc": "^3.3.5",
+    "wait-on": "^9.0.10"
+  },
+  "dependencies": {
+    "vue": "^3.5.39"
+  }
+}
