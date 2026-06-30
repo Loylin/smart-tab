@@ -45,6 +45,8 @@
   },
   "dependencies": {
     "@huggingface/transformers": "^4.2.0",
+    "@lancedb/lancedb": "^0.30.0",
+    "apache-arrow": "^21.1.0",
     "vue": "^3.5.39"
   }
 }
