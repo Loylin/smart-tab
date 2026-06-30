@@ -1,4 +1,6 @@
 import { app, ipcMain, Menu, nativeImage, Tray } from "electron";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { loadConfig, saveConfig } from "./services/config";
 import { WindowService } from "./services/window";
 import { HotkeyService } from "./services/hotkey";
@@ -8,6 +10,7 @@ import { RagService } from "./services/rag/rag";
 import { OpencodeService } from "./services/opencode";
 import { buildPrompt } from "./services/conversation";
 
+const baseDir = path.dirname(fileURLToPath(import.meta.url));
 let tray: Tray | null = null;
 let opencodeAvailable = false;
 
@@ -56,10 +59,12 @@ app.whenReady().then(async () => {
 
   // System tray (only create once)
   if (!tray) {
-    const trayIcon = nativeImage.createFromBuffer(Buffer.from(
-      "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAE0lEQVQ4T2P8z8BQz0BKYBgAABcBAgH8ZqJEAAAAAElFTkSuQmCC",
-      "base64"
-    ));
+    const iconPath = path.resolve(baseDir, "..", "electron", "assets", "icon.png");
+    const trayIcon = nativeImage.createFromPath(iconPath);
+    if (trayIcon.isEmpty()) {
+      // Fallback: minimal 1x1 pixel (invisible but functional)
+      trayIcon.addRepresentation({ scaleFactor: 1, buffer: Buffer.alloc(4), width: 1, height: 1 });
+    }
     tray = new Tray(trayIcon);
     tray.setToolTip("SmartTab");
     tray.setContextMenu(Menu.buildFromTemplate([
