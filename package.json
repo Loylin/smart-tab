@@ -1,6 +1,6 @@
 {
   "name": "smart-tab",
-  "main": "dist-electron/index.mjs",
+  "main": "dist-electron/main.js",
   "type": "module",
   "private": true,
   "scripts": {
