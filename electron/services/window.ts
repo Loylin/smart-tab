@@ -1,6 +1,8 @@
 import path from "node:path";
 import { BrowserWindow, screen } from "electron";
 
+const baseDir = path.dirname(new URL(import.meta.url).pathname);
+
 export class WindowService {
   private win: BrowserWindow | null = null;
 
@@ -15,13 +17,13 @@ export class WindowService {
       skipTaskbar: true,
       resizable: false,
       webPreferences: {
-        preload: path.join(__dirname, "preload.mjs"),
+        preload: path.join(baseDir, "preload.mjs"),
         contextIsolation: true,
         nodeIntegration: false
       }
     });
     if (process.env.VITE_DEV_SERVER_URL) this.win.loadURL(process.env.VITE_DEV_SERVER_URL);
-    else this.win.loadFile(path.join(__dirname, "../dist/index.html"));
+    else this.win.loadFile(path.join(baseDir, "../dist/index.html"));
     this.win.on("blur", () => this.win?.hide());
     return this.win;
   }
