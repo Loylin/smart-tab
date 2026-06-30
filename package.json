@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && electron .\"",
-    "build": "vue-tsc --noEmit && vite build",
+    "build": "vue-tsc -p tsconfig.app.json --noEmit && vite build",
     "test": "vitest run",
     "package": "electron-builder --win nsis"
   },

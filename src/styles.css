@@ -1,0 +1,25 @@
+:root { color-scheme: dark; }
+html, body { margin: 0; background: transparent; font-family: "Segoe UI", system-ui, sans-serif; }
+.shell {
+  margin: 0 auto;
+  max-width: 640px;
+  background: rgba(30, 30, 34, 0.85);
+  backdrop-filter: blur(20px);
+  border-radius: 14px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
+  padding: 14px;
+}
+.shell input {
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 20px;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f2f2f2;
+  outline: none;
+}
+.messages { margin-top: 10px; max-height: 360px; overflow-y: auto; }
+.user { font-weight: 600; margin-top: 10px; color: #f2f2f2; }
+.assistant { white-space: pre-wrap; margin-top: 4px; color: #cfd2d6; }

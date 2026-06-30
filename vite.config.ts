@@ -7,9 +7,11 @@ export default defineConfig({
     vue(),
     electron({
       main: {
+        entry: "electron/main.ts",
         build: { rollupOptions: { external: ["electron"] } },
       },
       preload: {
+        input: "electron/preload.ts",
         build: { rollupOptions: { external: ["electron"] } },
       },
       renderer: {},
