@@ -6,6 +6,7 @@ export class Embedder {
   private extractorPromise: Promise<any> | null = null;
 
   constructor(private readonly model: string) {
+    env.remoteHost = "https://hf-mirror.com/";
     env.cacheDir = path.join(appDataDir(), "models");
   }
 

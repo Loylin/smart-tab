@@ -6,21 +6,26 @@ import { notBundle } from "vite-plugin-electron/plugin";
 export default defineConfig({
   plugins: [
     vue(),
-    electron({
-      entry: "electron/main.ts",
-      vite: {
-        plugins: [notBundle()],
+    electron([
+      {
+        entry: "electron/main.ts",
+        vite: {
+          plugins: [notBundle()],
+        },
       },
-    }),
-    electron({
-      entry: "electron/preload.ts",
-      vite: {
-        build: {
-          rolldownOptions: {
-            output: { format: "cjs" },
+      {
+        entry: "electron/preload.ts",
+        onstart(args) {
+          args.reload();
+        },
+        vite: {
+          build: {
+            rollupOptions: {
+              output: { format: "cjs" },
+            },
           },
         },
       },
-    }),
+    ]),
   ],
 });
