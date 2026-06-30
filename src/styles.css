@@ -1,6 +1,7 @@
 :root { color-scheme: dark; }
 html, body { margin: 0; background: transparent; font-family: "Segoe UI", system-ui, sans-serif; }
 .shell {
+  position: relative;
   margin: 0 auto;
   max-width: 640px;
   background: rgba(30, 30, 34, 0.85);
@@ -23,3 +24,12 @@ html, body { margin: 0; background: transparent; font-family: "Segoe UI", system
 .messages { margin-top: 10px; max-height: 360px; overflow-y: auto; }
 .user { font-weight: 600; margin-top: 10px; color: #f2f2f2; }
 .assistant { white-space: pre-wrap; margin-top: 4px; color: #cfd2d6; }
+.settings { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.settings label { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: #cfd2d6; }
+.settings input { flex: 1; background: rgba(255,255,255,0.06); border: none; border-radius: 4px; padding: 4px 8px; color: #f2f2f2; }
+.index-row { display: flex; gap: 8px; }
+.index-row input { flex: 1; }
+.index-row button, .actions button { background: rgba(255,255,255,0.1); border: none; border-radius: 4px; padding: 4px 12px; color: #f2f2f2; cursor: pointer; }
+.actions { display: flex; gap: 8px; justify-content: flex-end; }
+.status { font-size: 12px; color: #888; }
+.gear { position: absolute; top: 18px; right: 18px; background: none; border: none; color: #888; cursor: pointer; font-size: 18px; }

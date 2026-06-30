@@ -9,3 +9,9 @@ contextBridge.exposeInMainWorld("smartTab", {
   },
   hide: () => ipcRenderer.invoke("window:hide")
 });
+
+contextBridge.exposeInMainWorld("smartTabSettings", {
+  getConfig: () => ipcRenderer.invoke("config:get"),
+  saveConfig: (c: unknown) => ipcRenderer.invoke("config:save", c),
+  indexPaths: (paths: string[]) => ipcRenderer.invoke("rag:index", paths)
+});

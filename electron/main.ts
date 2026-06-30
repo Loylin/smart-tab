@@ -1,5 +1,5 @@
 import { app, ipcMain, Menu, Tray } from "electron";
-import { loadConfig } from "./services/config";
+import { loadConfig, saveConfig } from "./services/config";
 import { WindowService } from "./services/window";
 import { HotkeyService } from "./services/hotkey";
 import { Embedder } from "./services/rag/embedder";
@@ -31,6 +31,10 @@ app.whenReady().then(async () => {
       event.sender.send("agent:delta", delta);
     }
   });
+
+  ipcMain.handle("config:get", () => loadConfig());
+  ipcMain.handle("config:save", (_, next) => saveConfig(next));
+  ipcMain.handle("rag:index", async (_, paths: string[]) => rag.indexPaths(paths));
 
   tray = new Tray(process.execPath);
   tray.setToolTip("SmartTab");

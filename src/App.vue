@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { onMounted, onBeforeUnmount, ref } from "vue";
+import Settings from "./Settings.vue";
 
 type Message = { role: "user" | "assistant"; text: string };
 
+const showSettings = ref(false);
 const input = ref("");
 const messages = ref<Message[]>([]);
 let unsubscribe: (() => void) | null = null;
@@ -34,6 +36,7 @@ function onKey(e: KeyboardEvent) {
 
 <template>
   <div class="shell">
+    <button class="gear" @click="showSettings = true">⚙</button>
     <input
       v-model="input"
       autofocus
@@ -43,5 +46,6 @@ function onKey(e: KeyboardEvent) {
     <div class="messages">
       <div v-for="(m, i) in messages" :key="i" :class="m.role">{{ m.text }}</div>
     </div>
+    <Settings v-if="showSettings" @close="showSettings = false" />
   </div>
 </template>
