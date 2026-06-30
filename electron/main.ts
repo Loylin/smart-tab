@@ -1,4 +1,4 @@
-import { app, ipcMain, Menu, Tray } from "electron";
+import { app, ipcMain, Menu, nativeImage, Tray } from "electron";
 import { loadConfig, saveConfig } from "./services/config";
 import { WindowService } from "./services/window";
 import { HotkeyService } from "./services/hotkey";
@@ -54,7 +54,12 @@ app.whenReady().then(async () => {
   ipcMain.handle("config:save", (_, next) => saveConfig(next));
   ipcMain.handle("rag:index", async (_, paths: string[]) => rag.indexPaths(paths));
 
-  tray = new Tray(process.execPath);
+  // Minimal 16x16 PNG for tray (avoids "Failed to load image" error in headless/dev)
+  const trayIcon = nativeImage.createFromBuffer(Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAE0lEQVQ4T2P8z8BQz0BKYBgAABcBAgH8ZqJEAAAAAElFTkSuQmCC",
+    "base64"
+  ));
+  tray = new Tray(trayIcon);
   tray.setToolTip("SmartTab");
   tray.setContextMenu(Menu.buildFromTemplate([
     { label: "Show", click: () => windows.show() },
