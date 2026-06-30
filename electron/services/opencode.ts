@@ -21,6 +21,18 @@ export class OpencodeService {
       stdio: "ignore",
       windowsHide: true,
     });
+
+    // Catch spawn ENOENT (opencode not installed) or early crash.
+    // Without this listener, the "error" event would crash the main process.
+    const spawnOk = await new Promise<boolean>((resolve) => {
+      this.child!.once("error", () => resolve(false));
+      this.child!.once("spawn", () => resolve(true));
+    });
+    if (!spawnOk) {
+      this.child = null;
+      throw new Error("opencode 未安装或不在 PATH 中");
+    }
+
     this.client = createOpencodeClient({ baseUrl: `http://127.0.0.1:${this.port}` });
     await this.waitHealth();
   }
