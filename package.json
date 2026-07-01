@@ -4,7 +4,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "dev": "vite",
     "build": "vue-tsc -p tsconfig.app.json --noEmit && vite build",
     "test": "vitest run",
     "package": "electron-builder --win nsis"
