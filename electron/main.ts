@@ -57,8 +57,9 @@ app.whenReady().then(async () => {
   // System tray (only create once)
   if (!tray) {
     const trayIcon = nativeImage.createFromDataURL(
-      "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAACAYAAAAcJf36AAAAZElEQVR4nGNgoA2QktL7jw+Toj8uLu5/R0cHGIPYxJiDrPfu3bv/0QFIDNksfPoJAVzmwMSw2Y/NPbjMIMYN6G5BNwMUdsQCkFpamUENv1AjTCmNW2qkMXRzyE3r2MwhJ8+RAwB3EuSE8SjEeQAAAABJRU5ErkJggg=="
+      "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABOUlEQVR4Aa3BsWrCQACA4f/i1EEqBQkcBSeHOBw45Bnc8gyOZnNxLOjcB4ili0OFLi7Z3F26HphQnIRy4GgztFPSFC5QxFbBfh+XEhyQUhX8wRgt+EHwg5SqoBSGfYKgh+e1+ZamG+J4SRTN+GaMFlgCS0pVtFq3TKf3KNXhGK0TBoMR2+0bxmhBqUZJSlVQen5+QKkOv3HdJr7fZT5fUK+74yzbTRysMOyjVIdTlOoQhn0qDlYQ9DhXEPSoOFie1+Zcntem4nAhBytNN5wrTTdUHKw4XnKuOF5ScbCiaIbWCadonRBFMyo1Slm2m9Tr7ni1esH3u7huk2O0ThgMRuz37xijBaUaVpbtJnl+NZ7PF3x8fNJoXHNz0yDPc9brVx4fnxgO79jv3zFGCyzBASlVwR+M0YL/9AU33W5gcHnXGgAAAABJRU5ErkJggg=="
     );
+    console.log("tray icon size:", trayIcon.getSize(), "empty:", trayIcon.isEmpty());
     tray = new Tray(trayIcon);
     tray.setToolTip("SmartTab");
     tray.setContextMenu(Menu.buildFromTemplate([
