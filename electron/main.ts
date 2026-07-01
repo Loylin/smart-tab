@@ -57,7 +57,7 @@ app.whenReady().then(async () => {
   // System tray (only create once)
   if (!tray) {
     const trayIcon = nativeImage.createFromDataURL(
-      "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAACAYAAAB01n/CAAAA5ElEQVR4nNVXwQ3DIAzkkRVYIbvgWVghO3iWzMAMlbxBt2iEZKTKIg2lBLtI94kS7nK2wXbuPxcgeUAKgBQBaWNEfuZv5F2YJwHS6wKJ310G8uf9ng3cEvmb+CN39nzv4JbYe2YESCsgPQbwF+S91i//fyT/u44mPwb5fxqXBv54I3/BaZ5y/fXkf0+9VOt2kgcfvWg8f0YhVfj9RP4CLzQEBQ1BMReqOcF332wNm0ENFmJhISfVa9PCGWXorFa/syZ6cdljavcwzkgv5wz0tMIPtd5eaFGbcYQO1Vmvokdl5r1zHcGNUp61z/MxAAAAAElFTkSuQmCC"
+      "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAACAYAAAAcJf36AAAAZElEQVR4nGNgoA2QktL7jw+Toj8uLu5/R0cHGIPYxJiDrPfu3bv/0QFIDNksfPoJAVzmwMSw2Y/NPbjMIMYN6G5BNwMUdsQCkFpamUENv1AjTCmNW2qkMXRzyE3r2MwhJ8+RAwB3EuSE8SjEeQAAAABJRU5ErkJggg=="
     );
     tray = new Tray(trayIcon);
     tray.setToolTip("SmartTab");
